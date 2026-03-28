@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Čuvalica Novi Sad - Čuvanje kućnih ljubimaca u vašem domu</title>
+  <meta name="description" content="Čuvalica Novi Sad - Čuvanje kućnih ljubimaca u vašem domu. Šetnja pasa, obilazak i nega ljubimaca. Profesionalna usluga bez stresa.">
+  <meta name="keywords" content="čuvanje pasa Novi Sad, šetnja pasa, čuvalica mačaka, nega ljubimaca, pet sitting Novi Sad">
+  <link rel="canonical" href="https://cuvalica.rs">
+  <meta property="og:title" content="Čuvalica Novi Sad - Čuvanje ljubimaca u vašem domu">
+  <meta property="og:description" content="Profesionalno čuvanje ljubimaca i šetnja pasa na teritoriji Novog Sada.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cuvalica.rs">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: hsl(30 50% 98%);
+      --fg: hsl(340 20% 20%);
+      --primary: hsl(340 60% 65%);
+      --primary-fg: #fff;
+      --muted: hsl(340 10% 50%);
+      --cream: hsl(38 60% 96%);
+      --blush: hsl(340 40% 92%);
+      --lavender: hsl(280 30% 92%);
+      --border: hsl(340 20% 90%);
+      --card: #fff;
+      --plum-bg: hsl(300 25% 18%);
+      --plum-fg: hsl(330 40% 90%);
+      --radius: 1rem;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Quicksand', sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .text-center { text-align: center; }
+
+    /* NAV */
+    .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav-logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { font-size: .875rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta { display: inline-flex; align-items: center; padding: .75rem 1.5rem; background: var(--primary); color: var(--primary-fg); border-radius: var(--radius); font-weight: 600; text-decoration: none; border: none; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+    .nav-cta:hover { transform: scale(1.03); box-shadow: 0 4px 15px rgba(0,0,0,.12); }
+    .hamburger { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--fg); }
+    .mobile-menu { display: none; flex-direction: column; gap: .5rem; padding: 1rem 1.5rem; background: var(--card); border-bottom: 1px solid var(--border); }
+    .mobile-menu a { display: block; padding: .5rem 0; font-size: .875rem; font-weight: 500; color: var(--muted); text-decoration: none; }
+    .mobile-menu .nav-cta { text-align: center; justify-content: center; }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav .nav-cta { display: none; }
+      .hamburger { display: block; }
+      .mobile-menu.open { display: flex; }
+    }
+
+    /* BUTTONS */
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: 1rem 2.5rem; border-radius: var(--radius); font-weight: 600; font-size: 1rem; text-decoration: none; cursor: pointer; transition: all .2s; border: none; font-family: inherit; }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); box-shadow: 0 4px 15px rgba(0,0,0,.1); }
+    .btn-primary:hover { transform: scale(1.03); box-shadow: 0 6px 20px rgba(0,0,0,.15); }
+    .btn-outline { background: transparent; color: var(--fg); border: 2px solid rgba(200,100,140,.3); }
+    .btn-outline:hover { background: rgba(200,100,140,.08); border-color: rgba(200,100,140,.5); }
+
+    /* HERO */
+    .hero { padding: 5rem 0; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .hero h1 { font-size: 3rem; font-weight: 700; line-height: 1.15; }
+    .hero p { margin-top: 1.25rem; font-size: 1.125rem; color: var(--muted); max-width: 32rem; line-height: 1.7; }
+    .hero-buttons { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+    .hero-img { width: 100%; max-width: 420px; border-radius: 1.5rem; box-shadow: 0 20px 40px rgba(0,0,0,.08); object-fit: cover; aspect-ratio: 4/5; justify-self: center; }
+
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero h1 { font-size: 2rem; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-buttons { justify-content: center; }
+      .hero-img { max-width: 300px; }
+    }
+
+    /* SECTIONS */
+    .section { padding: 5rem 0; }
+    .section-cream { background: var(--cream); }
+    .section h2 { font-size: 2rem; font-weight: 700; margin-bottom: 3rem; }
+
+    @media (min-width: 769px) { .section h2 { font-size: 2.5rem; } }
+
+    /* PHILOSOPHY CARDS */
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .phil-card { padding: 2rem; border-radius: 1.5rem; transition: box-shadow .3s; }
+    .phil-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,.08); }
+    .phil-card .icon-box { width: 48px; height: 48px; border-radius: var(--radius); background: rgba(200,100,140,.1); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 1.25rem; }
+    .phil-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: .75rem; }
+    .phil-card p { color: var(--muted); }
+    .bg-blush { background: var(--blush); }
+    .bg-lavender { background: var(--lavender); }
+    .bg-cream { background: var(--cream); }
+
+    @media (max-width: 768px) { .cards-3 { grid-template-columns: 1fr; } }
+
+    /* SERVICES */
+    .service-list { max-width: 48rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+    .service-item { display: flex; align-items: flex-start; gap: 1.25rem; background: var(--card); border-radius: var(--radius); padding: 1.5rem; border: 1px solid var(--border); transition: all .3s; }
+    .service-item:hover { box-shadow: 0 4px 15px rgba(0,0,0,.06); border-color: rgba(200,100,140,.25); }
+    .service-num { font-size: 1.75rem; font-weight: 700; color: rgba(200,100,140,.3); flex-shrink: 0; }
+    .service-item h3 { font-size: 1.125rem; font-weight: 700; }
+    .service-item p { color: var(--muted); margin-top: .25rem; }
+
+    /* PRICING */
+    .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 56rem; margin: 0 auto; }
+    .price-card { background: var(--card); border-radius: 1.5rem; padding: 2rem; border: 1px solid var(--border); }
+    .price-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; }
+    .price-row { display: flex; justify-content: space-between; padding: .625rem 0; border-bottom: 1px solid rgba(200,100,140,.15); }
+    .price-row span:last-child { font-weight: 700; }
+    .price-note { font-size: .875rem; color: var(--muted); margin-top: .75rem; }
+    .price-highlight { font-size: .875rem; color: var(--primary); font-weight: 500; margin-top: 1.5rem; }
+    .discount-card { background: var(--plum-bg); color: var(--plum-fg); border-radius: 1.5rem; padding: 2rem; display: flex; flex-direction: column; justify-content: center; }
+    .discount-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; }
+    .discount-card ul { list-style: none; display: flex; flex-direction: column; gap: 1rem; font-size: 1.1rem; }
+    .discount-card li { display: flex; gap: .75rem; }
+    .discount-card strong { font-weight: 700; }
+
+    @media (max-width: 768px) { .pricing-grid { grid-template-columns: 1fr; } }
+
+    /* PROCESS / ROADMAP */
+.roadmap-desktop { 
+  display: none; 
+  position: relative; 
+  max-width: 56rem; 
+  margin: 0 auto; 
+  height: 460px; 
+}
+
+.roadmap-mobile { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 2rem; 
+  max-width: 24rem; 
+  margin: 0 auto; 
+}
+
+.roadmap-mobile .step { 
+  display: flex; 
+  gap: 1rem; 
+  align-items: flex-start; 
+}
+
+.step-icon { 
+  width: 56px; 
+  height: 56px; 
+  border-radius: var(--radius); 
+  background: rgba(200, 100, 140, 0.1); 
+  border: 2px solid rgba(200, 100, 140, 0.2); 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  flex-shrink: 0; 
+  font-size: 1.25rem; 
+}
+
+.step h3 { 
+  font-size: 1.125rem; 
+  font-weight: 700; 
+}
+
+.step p { 
+  color: var(--muted); 
+  font-size: 0.875rem; 
+  margin-top: 0.25rem; 
+}
+
+.roadmap-node { 
+  position: absolute; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  text-align: center; 
+  width: 200px; 
+}
+
+.roadmap-node .step-icon { 
+  width: 64px; 
+  height: 64px; 
+  margin-bottom: 0.75rem; 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); 
+}
+
+.roadmap-node h3 { 
+  font-size: 1rem; 
+  font-weight: 700; 
+}
+
+.roadmap-node p { 
+  color: var(--muted); 
+  font-size: 0.875rem; 
+  margin-top: 0.25rem; 
+  line-height: 1.4; 
+}
+
+@media (min-width: 769px) {
+  .roadmap-desktop { display: block; }
+  .roadmap-mobile { display: none; }
+}
+
+    /* GALLERY CAROUSEL */
+    .gallery-track-wrapper { overflow: hidden; }
+    .gallery-track { display: flex; gap: 1rem; will-change: transform; }
+    .gallery-card { width: 280px; flex-shrink: 0; }
+    .gallery-card img { width: 100%; height: 208px; object-fit: cover; border-radius: var(--radius); transition: transform .3s; display: block; }
+    .gallery-card:hover img { transform: scale(1.05); }
+    .gallery-card .caption { margin-top: .75rem; padding: 0 .25rem; }
+    .gallery-card .caption .name { font-weight: 700; }
+    .gallery-card .caption .desc { font-size: .875rem; color: var(--muted); }/* GALLERY CAROUSEL */
+.gallery-track-wrapper { overflow: hidden; }
+.gallery-track { 
+  display: flex; 
+  gap: 1rem; 
+  will-change: transform; 
+  cursor: grab; 
+  user-select: none; 
+  touch-action: pan-y; /* Dozvoljava vertikalni skrol stranice na telefonu, ali hvata horizontalni swipe */
+}
+.gallery-track.dragging { cursor: grabbing; }
+/* Onemogućavamo hover efekte slika i hvatanje samih slika tokom prevlačenja kako animacija ne bi seckala */
+.gallery-track.dragging .gallery-card img { pointer-events: none; transform: scale(1); }
+
+.gallery-card { width: 280px; flex-shrink: 0; }
+.gallery-card img { width: 100%; height: 208px; object-fit: cover; border-radius: var(--radius); transition: transform .3s; display: block; }
+.gallery-card:hover img { transform: scale(1.05); }
+.gallery-card .caption { margin-top: .75rem; padding: 0 .25rem; }
+.gallery-card .caption .name { font-weight: 700; }
+.gallery-card .caption .desc { font-size: .875rem; color: var(--muted); }
+
+/* FOOTER */
+.footer { padding: 2.5rem 0; background: var(--card); border-top: 1px solid var(--border); }
+.footer a { color: var(--primary); text-decoration: none; font-weight: 500; }
+.footer a:hover { opacity: .8; }
+.footer .copy { font-size: .875rem; color: var(--muted); margin-top: 1rem; }
+
+/* Fade-in animation */
+.fade-in { opacity: 0; transform: translateY(20px); transition: opacity .5s, transform .5s; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <nav class="container nav-inner">
+    <a href="#" class="nav-logo">🐾 Čuvalica</a>
+    <ul class="nav-links">
+      <li><a href="#filozofija">O meni</a></li>
+      <li><a href="#usluge">Usluge</a></li>
+      <li><a href="#cenovnik">Cenovnik</a></li>
+      <li><a href="#proces">Proces</a></li>
+      <li><a href="#galerija">Galerija</a></li>
+    </ul>
+    <a href="#proces" class="nav-cta">Zakaži obilazak</a>
+    <button class="hamburger" onclick="document.getElementById('mob').classList.toggle('open')" aria-label="Menu">☰</button>
+  </nav>
+  <div id="mob" class="mobile-menu">
+    <a href="#filozofija" onclick="closeMob()">O meni</a>
+    <a href="#usluge" onclick="closeMob()">Usluge</a>
+    <a href="#cenovnik" onclick="closeMob()">Cenovnik</a>
+    <a href="#proces" onclick="closeMob()">Proces</a>
+    <a href="#galerija" onclick="closeMob()">Galerija</a>
+    <a href="#proces" class="nav-cta" onclick="closeMob()">Zakaži obilazak</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="fade-in">
+      <h1>Vaš ljubimac je najsrećniji kod kuće. 🐾</h1>
+      <p>Profesionalno čuvanje ljubimaca i šetnja pasa na teritoriji Novog Sada. Vaš mir i njihova rutina — bez stresa, bez pansiona.</p>
+      <div class="hero-buttons">
+        <a href="#proces" class="btn btn-primary">Popuni Upitnik</a>
+        <a href="https://instagram.com/cuvalica.ns" target="_blank" rel="noopener noreferrer" class="btn btn-outline">📷 Zaprati me</a>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=800&q=80" alt="Šetnja pasa Novi Sad - srećni psi" class="hero-img fade-in">
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="filozofija" class="section section-cream">
+  <div class="container">
+    <h2 class="text-center">Njihova rutina, njihov mir</h2>
+    <div class="cards-3">
+      <div class="phil-card bg-blush fade-in">
+        <div class="icon-box">🏠</div>
+        <h3>Sve miriše poznato</h3>
+        <p>Stranci i nova buka stresiraju ljubimca. Kod kuće zna svaki ugao, svaki zvuk i oseća da nije sam. Manje šanse za infekcije nego u pansionima.</p>
+      </div>
+      <div class="phil-card bg-lavender fade-in">
+        <div class="icon-box">❤️</div>
+        <h3>Oni znaju gde su</h3>
+        <p>Ljubimac ne želi luksuzne hotele. On želi svoj prozor, svoju činiju i poznati kutak pod krevetom. Vaš miris na jastuku mu pruža sigurnost.</p>
+      </div>
+      <div class="phil-card bg-cream fade-in">
+        <div class="icon-box">🛡️</div>
+        <h3>Ti dobijaš mirnu glavu</h3>
+        <p>Ljubimac ostaje u kontroli svog sveta, a ti dobijaš redovne izveštaje, slike i video snimke sa svakog obilaska.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="usluge" class="section">
+  <div class="container">
+    <h2 class="text-center">Usluge koje nudim</h2>
+    <div class="service-list">
+      <div class="service-item fade-in"><span class="service-num">01</span><div><h3>Šetnja ili obilazak</h3><p>30 / 45 / 60 minuta ili ceo dan + noćenje — prilagođeno vašem ljubimcu.</p></div></div>
+      <div class="service-item fade-in"><span class="service-num">02</span><div><h3>Velike aktivnosti za velike pse</h3><p>Dog park, izlet sa kucom, fizička aktivnost — za pse kojima treba više pokreta.</p></div></div>
+      <div class="service-item fade-in"><span class="service-num">03</span><div><h3>Osnovna nega</h3><p>Hranjenje, druženje, čišćenje kaveza ili posipa — sve po ustaljenom rasporedu.</p></div></div>
+      <div class="service-item fade-in"><span class="service-num">04</span><div><h3>Posebna nega</h3><p>Četkanje, terapija, odlazak kod frizera ili veterinara — za dodatnu brigu.</p></div></div>
+      <div class="service-item fade-in"><span class="service-num">05</span><div><h3>Redovna komunikacija</h3><p>Slanje slika i redovno izveštavanje vlasnika — uvek znate šta vaš ljubimac radi.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="cenovnik" class="section section-cream">
+  <div class="container">
+    <h2 class="text-center">Cenovnik</h2>
+    <div class="pricing-grid">
+      <div class="price-card fade-in">
+        <h3>🐕 Šetnja</h3>
+        <div class="price-row"><span>30 minuta</span><span>800 din</span></div>
+        <div class="price-row"><span>60 minuta</span><span>1.000 din</span></div>
+        <p class="price-note">+ 100 RSD za svakog dodatnog ljubimca</p>
+        <h3 style="margin-top:1.5rem">🏠 Obilasci</h3>
+        <div class="price-row"><span>1× dnevno</span><span>1.200 din</span></div>
+        <div class="price-row"><span>2× dnevno</span><span>2.000 din</span></div>
+        <div class="price-row"><span>3× ili ceo dan</span><span>2.500–3.000 din</span></div>
+        <p class="price-highlight">✨ U cenu su uključene šetnje, osnovna nega, igra, prisustvo i redovna komunikacija.</p>
+      </div>
+      <div class="discount-card fade-in">
+        <h3>🎁 Popusti i pogodnosti</h3>
+        <ul>
+          <li><span style="color:var(--primary)">✓</span><span>Prvi obilazak za nove klijente: <strong>-20%</strong></span></li>
+          <li><span style="color:var(--primary)">✓</span><span>Za više od 5 uzastopnih dana: <strong>-10%</strong></span></li>
+          <li><span style="color:var(--primary)">✓</span><span>Za više od 10 uzastopnih dana: <strong>-15%</strong></span></li>
+          <li><span>🎉</span><span>Preporučiš me i dobiješ <strong>poklon 1 obilazak!</strong></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="proces" class="section">
+  <div class="container">
+    <h2 class="text-center">Kako funkcioniše zakazivanje?</h2>
+
+    <div class="roadmap-mobile">
+      <div class="step fade-in">
+        <div class="step-icon">💬</div>
+        <div>
+          <h3>Javi se u DM</h3>
+          <p>Piši mi na @cuvalica.ns za sve dodatne informacije.</p>
+        </div>
+      </div>
+      <div class="step fade-in">
+        <div class="step-icon">📋</div>
+        <div>
+          <h3>Popuni Upitnik</h3>
+          <p>Popunite detaljan Google Form upitnik kako bih upoznala navike ljubimca.</p>
+        </div>
+      </div>
+      <div class="step fade-in">
+        <div class="step-icon">🤝</div>
+        <div>
+          <h3>Besplatno upoznavanje</h3>
+          <p>Zakaži prvi besplatni obilazak i upoznavanje sa ljubimcem.</p>
+        </div>
+      </div>
+      <div class="step fade-in">
+        <div class="step-icon">🎉</div>
+        <div>
+          <h3>Uživaj i ne brini</h3>
+          <p>Tvoj ljubimac je na sigurnom, a tebi redovno stižu slike i snimci.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="roadmap-desktop">
+      <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 900 460" preserveAspectRatio="none" fill="none">
+        <path d="M 110 80 C 220 80, 220 280, 335 280 C 450 280, 450 80, 560 80 C 670 80, 670 280, 785 280" stroke="hsl(340 60% 65%)" stroke-width="2" stroke-dasharray="8 6" stroke-opacity=".35"/>
+      </svg>
+      
+      <div class="roadmap-node fade-in" style="left:1%; top:10%">
+        <div class="step-icon">💬</div>
+        <h3>Javi se u DM</h3>
+        <p>Piši mi na @cuvalica.ns za sve dodatne informacije.</p>
+      </div>
+      
+      <div class="roadmap-node fade-in" style="left:26%; top:54%">
+        <div class="step-icon">📋</div>
+        <h3>Popuni Upitnik</h3>
+        <p>Popunite detaljan Google Form upitnik kako bih upoznala navike ljubimca.</p>
+      </div>
+      
+      <div class="roadmap-node fade-in" style="left:51%; top:10%">
+        <div class="step-icon">🤝</div>
+        <h3>Besplatno upoznavanje</h3>
+        <p>Zakaži prvi besplatni obilazak i upoznavanje sa ljubimcem.</p>
+      </div>
+      
+      <div class="roadmap-node fade-in" style="left:76%; top:54%">
+        <div class="step-icon">🎉</div>
+        <h3>Uživaj i ne brini</h3>
+        <p>Tvoj ljubimac je na sigurnom, a tebi redovno stižu slike i snimci.</p>
+      </div>
+    </div>
+
+    <div class="text-center" style="margin-top:3.5rem">
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Popuni Upitnik →</a>
+      <p style="font-size:0.875rem; color:var(--muted); margin-top:0.75rem">Link ka Google Form upitniku (uskoro)</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galerija" class="section section-cream" style="overflow:hidden">
+  <div class="container">
+    <h2 class="text-center">Naši srećni klijenti 🐾</h2>
+  </div>
+  <div class="gallery-track-wrapper">
+    <div class="gallery-track" id="galleryTrack"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container text-center">
+    <p style="font-size:1.125rem;font-weight:600">📍 Čuvalica | Novi Sad</p>
+    <p style="margin-top:.75rem"><a href="https://instagram.com/cuvalica.ns" target="_blank" rel="noopener noreferrer">📷 @cuvalica.ns</a></p>
+    <p class="copy">© 2026 Čuvalica. Sva prava zadržana. | cuvalica.rs</p>
+  </div>
+</footer>
+
+<script>
+// Mobile menu
+function closeMob() { document.getElementById('mob').classList.remove('open'); }
+
+// Fade-in on scroll
+var obs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-in').forEach(function(el) { obs.observe(el); });
+
+// Gallery carousel
+var pets = [
+  { src: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80", name: "Luna", desc: "Vesela zlatna retriverka" },
+  { src: "https://images.unsplash.com/photo-1574158622682-e40e69881006?w=600&q=80", name: "Miki", desc: "Radoznali mačak koji voli maženje" },
+  { src: "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=600&q=80", name: "Čarli", desc: "Energični šetač i ljubitelj prirode" },
+  { src: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600&q=80", name: "Badi", desc: "Srećan pas koji obožava izlete" },
+  { src: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&q=80", name: "Kleopatra", desc: "Elegantna mačka sa stavom" },
+  { src: "https://images.unsplash.com/photo-1560807707-8cc77767d783?w=600&q=80", name: "Reks", desc: "Veran pratilac na svakoj avanturi" }
+];
+
+var track = document.getElementById('galleryTrack');
+var all = pets.concat(pets); // duplicate for seamless loop
+
+all.forEach(function(p) {
+  var d = document.createElement('div');
+  d.className = 'gallery-card';
+  // Dodato draggable="false" na img da browser ne pokusa da "odnese" sliku tokom drag-a
+  d.innerHTML = '<img src="' + p.src + '" draggable="false" alt="' + p.name + ' - nega ljubimaca Novi Sad" loading="lazy"><div class="caption"><p class="name">' + p.name + '</p><p class="desc">' + p.desc + '</p></div>';
+  track.appendChild(d);
+});
+
+var pos = 0;
+var speed = 0.5;
+var setW = pets.length * 296; // 280px sirina + 16px gap
+
+// Logika za Drag & Swipe
+var isDragging = false;
+var startX = 0;
+
+function dragStart(e) {
+  isDragging = true;
+  track.classList.add('dragging');
+  startX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+}
+
+function dragMove(e) {
+  if (!isDragging) return;
+  var currentX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+  var diff = startX - currentX;
+  pos += diff;
+  startX = currentX;
+}
+
+function dragEnd() {
+  isDragging = false;
+  track.classList.remove('dragging');
+}
+
+// Mouse eventi
+track.addEventListener('mousedown', dragStart);
+track.addEventListener('mousemove', dragMove);
+track.addEventListener('mouseup', dragEnd);
+track.addEventListener('mouseleave', dragEnd);
+
+// Touch eventi (telefoni/tableti)
+track.addEventListener('touchstart', dragStart, { passive: true });
+track.addEventListener('touchmove', dragMove, { passive: true });
+track.addEventListener('touchend', dragEnd);
+
+// Animacija
+function tick() {
+  if (!isDragging) {
+    pos += speed;
+  }
+  
+  // Kontrola granica (beskonacan loop napred i nazad)
+  if (pos >= setW) pos -= setW;
+  if (pos < 0) pos += setW; 
+
+  track.style.transform = 'translateX(-' + pos + 'px)';
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+
+</body>
+</html>
